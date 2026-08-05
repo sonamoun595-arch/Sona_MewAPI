@@ -1,0 +1,6 @@
+@Sona_NewAPI_HostAddress = http://localhost:5027
+
+GET {{Sona_NewAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
