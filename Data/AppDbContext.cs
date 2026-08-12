@@ -29,6 +29,8 @@ namespace Sona_NewAPI.Data
         public DbSet<Students> Student { get; set; }
         public DbSet<StudentAddress> StudentAddresses { get; set; }
         public DbSet<Course> Courses { get; set; }
+        public DbSet<Teacher> Teachers { get; set; }
+        public DbSet<TeacherSubject> TeacherSubjects { get; set; }
     }
 }
     

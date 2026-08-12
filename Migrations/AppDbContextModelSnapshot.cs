@@ -262,6 +262,46 @@ namespace Sona_NewAPI.Migrations
                     b.ToTable("Student");
                 });
 
+            modelBuilder.Entity("Sona_NewAPI.Models.Teacher", b =>
+                {
+                    b.Property<int>("TeacherId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("TeacherId");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TeacherId"));
+
+                    b.Property<string>("TeacherName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("TeacherName");
+
+                    b.HasKey("TeacherId");
+
+                    b.ToTable("Teachers");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.TeacherSubject", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TeacherId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TeacherId");
+
+                    b.ToTable("TeacherSubjects");
+                });
+
             modelBuilder.Entity("Sona_NewAPI.Models.Course", b =>
                 {
                     b.HasOne("Sona_NewAPI.Models.Students", null)
@@ -325,6 +365,15 @@ namespace Sona_NewAPI.Migrations
                     b.Navigation("Department");
                 });
 
+            modelBuilder.Entity("Sona_NewAPI.Models.TeacherSubject", b =>
+                {
+                    b.HasOne("Sona_NewAPI.Models.Teacher", null)
+                        .WithMany("TeacherSubjects")
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Sona_NewAPI.Models.Category", b =>
                 {
                     b.Navigation("Products");
@@ -348,6 +397,11 @@ namespace Sona_NewAPI.Migrations
             modelBuilder.Entity("Sona_NewAPI.Models.Students", b =>
                 {
                     b.Navigation("Courses");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.Teacher", b =>
+                {
+                    b.Navigation("TeacherSubjects");
                 });
 #pragma warning restore 612, 618
         }
