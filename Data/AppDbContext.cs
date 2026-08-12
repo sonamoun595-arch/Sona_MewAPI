@@ -23,7 +23,12 @@ namespace Sona_NewAPI.Data
         public DbSet<Product> Products { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Employee> Employees { get; set; }
+        public DbSet<Student> Students { get; set; }
+        public DbSet<Major> Majors { get; set; } 
+        public DbSet<Department> Departments { get; set; } 
+        public DbSet<Students> Student { get; set; }
+        public DbSet<StudentAddress> StudentAddresses { get; set; }
+        public DbSet<Course> Courses { get; set; }
     }
-
 }
     

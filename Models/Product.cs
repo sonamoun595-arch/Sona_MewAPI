@@ -13,7 +13,9 @@ namespace Sona_NewAPI.Models
         public int ProID{set;get;}
         // Foreign Key
         public int CatId { get; set; } = 0;
-        public string ProName{set;get;} = "";
+        public string ProName { set; get; } = "";
+        
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal Price{set;get;} = 0;
         public int Quantity{set;get;} = 0;
 

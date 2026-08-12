@@ -39,6 +39,62 @@ namespace Sona_NewAPI.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("Sona_NewAPI.Models.Category1", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories1");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.Course", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("StudentsId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentsId");
+
+                    b.ToTable("Courses");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.Department", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Departments");
+                });
+
             modelBuilder.Entity("Sona_NewAPI.Models.Employee", b =>
                 {
                     b.Property<int>("EmpId")
@@ -67,6 +123,25 @@ namespace Sona_NewAPI.Migrations
                     b.ToTable("Employees");
                 });
 
+            modelBuilder.Entity("Sona_NewAPI.Models.Major", b =>
+                {
+                    b.Property<int>("MajorId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MajorId"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("MajorName");
+
+                    b.HasKey("MajorId");
+
+                    b.ToTable("tbl_Majors");
+                });
+
             modelBuilder.Entity("Sona_NewAPI.Models.Product", b =>
                 {
                     b.Property<int>("ProID")
@@ -79,7 +154,7 @@ namespace Sona_NewAPI.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<string>("ProName")
                         .IsRequired()
@@ -95,6 +170,105 @@ namespace Sona_NewAPI.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("Sona_NewAPI.Models.Student", b =>
+                {
+                    b.Property<int>("StudentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StudentId"));
+
+                    b.Property<int?>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DepartmentId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("MajorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("FullName");
+
+                    b.Property<string>("PNumber")
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)")
+                        .HasColumnName("PhoneNumber");
+
+                    b.HasKey("StudentId");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("DepartmentId");
+
+                    b.HasIndex("MajorId");
+
+                    b.ToTable("tbl_Students");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.StudentAddress", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("StudentAddresses");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.Students", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AddressId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DepartmentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddressId");
+
+                    b.HasIndex("DepartmentId");
+
+                    b.ToTable("Student");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.Course", b =>
+                {
+                    b.HasOne("Sona_NewAPI.Models.Students", null)
+                        .WithMany("Courses")
+                        .HasForeignKey("StudentsId");
+                });
+
             modelBuilder.Entity("Sona_NewAPI.Models.Product", b =>
                 {
                     b.HasOne("Sona_NewAPI.Models.Category", "category")
@@ -106,9 +280,74 @@ namespace Sona_NewAPI.Migrations
                     b.Navigation("category");
                 });
 
+            modelBuilder.Entity("Sona_NewAPI.Models.Student", b =>
+                {
+                    b.HasOne("Sona_NewAPI.Models.Course", null)
+                        .WithMany("Students")
+                        .HasForeignKey("CourseId");
+
+                    b.HasOne("Sona_NewAPI.Models.Department", null)
+                        .WithMany("Students")
+                        .HasForeignKey("DepartmentId");
+
+                    b.HasOne("Sona_NewAPI.Models.Major", null)
+                        .WithMany("Students")
+                        .HasForeignKey("MajorId");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.StudentAddress", b =>
+                {
+                    b.HasOne("Sona_NewAPI.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.Students", b =>
+                {
+                    b.HasOne("Sona_NewAPI.Models.StudentAddress", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Sona_NewAPI.Models.Department", "Department")
+                        .WithMany()
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Address");
+
+                    b.Navigation("Department");
+                });
+
             modelBuilder.Entity("Sona_NewAPI.Models.Category", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.Course", b =>
+                {
+                    b.Navigation("Students");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.Department", b =>
+                {
+                    b.Navigation("Students");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.Major", b =>
+                {
+                    b.Navigation("Students");
+                });
+
+            modelBuilder.Entity("Sona_NewAPI.Models.Students", b =>
+                {
+                    b.Navigation("Courses");
                 });
 #pragma warning restore 612, 618
         }
