@@ -1,0 +1,48 @@
+@model IEnumerable<Sona_NewAPI.Models.Students>
+@{ ViewData["Title"] = "បញ្ជីរាយនាមនិស្សិត"; }
+
+<div class="container mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="text-primary font-khmer fw-bold">
+            <i class="fa-solid fa-graduation-cap me-2"></i>បញ្ជីរាយនាមនិស្សិត (Traditional Razor View)
+        </h3>
+        <span class="badge bg-primary fs-6">សរុប: @Model.Count() នាក់</span>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="text-center">អត្តលេខ</th>
+                        <th>ឈ្មោះពេញ (Full Name)</th>
+                        <th>ភេទ</th>
+                        <th class="text-center">GPA</th>
+                        <th class="text-center">ស្ថានភាព</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td class="text-center fw-bold">#@item.Id</td>
+                            <td class="fw-bold text-dark">@item.FullName</td>
+                            <td>
+                                <span class="badge @(item.Gender == "Male" ? "bg-info" : "bg-warning") text-dark">
+                                    @item.Gender
+                                </span>
+                            </td>
+                            <td class="text-center fw-bold">@item.GPA.ToString("0.00")</td>
+                            <td class="text-center">
+                                @if (item.GPA >= 3.0) {
+                                    <span class="badge bg-success">ល្អប្រសើរ</span>
+                                } else {
+                                    <span class="badge bg-danger">ត្រូវប្រឹងប្រែង</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
